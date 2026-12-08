@@ -1,0 +1,75 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Solarion Company — независимая игровая студия",
+  description = "Solarion Company — независимая игровая студия. Создаём игры и новые миры.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16171a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4f0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("solarion-theme");
+          if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Solarion Company — главная">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">SOLARION<span>COMPANY</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="/#games">Игры</a>
+        <a href="/#store">Магазин</a>
+        <a href="/#devlog">Devlog</a>
+        <a href="/#studio">О студии</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-cta" href="/#store">Поддержать проект <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить светлую или тёмную тему" title="Сменить тему">
+          <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/" aria-label="Solarion Company — главная">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">SOLARION<span>COMPANY</span></span>
+      </a>
+      <p>Независимая студия. Миры, которые остаются с тобой.</p>
+      <span class="footer-copy">© {new Date().getFullYear()} Solarion Company</span>
+    </footer>
+    <script is:inline>
+      document.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-theme-toggle]");
+        if (!button) return;
+        var root = document.documentElement;
+        var current = root.dataset.theme || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        var next = current === "light" ? "dark" : "light";
+        root.dataset.theme = next;
+        try { localStorage.setItem("solarion-theme", next); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>
