@@ -3,7 +3,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
 const projects = [
   { number: "01", name: "Open Cage", status: "КОНЦЕПЦИЯ", image: "/images/project-01.webp", text: "Неоновый мегаполис, где свобода продаётся по частям, а каждая дверь открывается только изнутри. Open Cage — 3D-шутер с открытым миром о том, реальна ли свобода или это лишь новая клетка, которую мы создаём своими руками. Несколько концовок: побег, который ты выберешь, будет стоить дорого.", href: "#store", link: "Следить за проектом" },
-  { number: "02", name: "Секретный проект", status: "СЕКРЕТНО", image: "/images/project-04.webp", text: "Файлы закрыты, скриншоты засекречены, а команда отвечает улыбкой. Всё, что мы можем показать, — жёлтая лента и слово SECRET. Но этот проект уже больше, чем идея: мы откроем карты, когда придёт время.", href: "#store", link: "Скоро расскажем", secret: true },
+  { number: "02", name: "New Horizon", status: "В РАЗРАБОТКЕ", image: "/images/project-02.webp", text: "Мир после Великой тишины: 30 биомов, живые экосистемы и горизонт, который никогда не заканчивается. New Horizon — 3D-песочница с выживанием: добывай ресурсы, строй укрытие, переживи первую зиму и доберись до магических аномалий. Каждый новый сид создаёт планету, которую ты обустраиваешь сам.", href: "#devlog", link: "Читать девлог" },
+  { number: "03", name: "Секретный проект", status: "СЕКРЕТНО", image: "/images/project-04.webp", text: "Файлы закрыты, скриншоты засекречены, а команда отвечает улыбкой. Всё, что мы можем показать, — жёлтая лента и слово SECRET. Но этот проект уже больше, чем идея: мы откроем карты, когда придёт время.", href: "#store", link: "Скоро расскажем", secret: true },
 ];
 ---
 
@@ -20,7 +21,7 @@ const projects = [
       </div>
       <div class="hero-art" aria-label="Арт проектов Solarion Company">
         <div class="art-frame art-main"><img src="/images/project-01.webp" alt="Арт первого проекта Solarion Company" fetchpriority="high" /></div>
-        <div class="art-frame art-small art-small-one"><img src="/images/project-04.webp" alt="" /></div><div class="art-frame art-small art-small-two"><img src="/images/project-03.webp" alt="" /></div>
+        <div class="art-frame art-small art-small-one"><img src="/images/project-02.webp" alt="" /></div><div class="art-frame art-small art-small-two"><img src="/images/project-03.webp" alt="" /></div>
         <div class="art-caption"><span>ИССЛЕДУЙ</span><span>СОЗДАВАЙ</span><span>ОТКРЫВАЙ</span></div><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
       </div>
       <a class="scroll-hint" href="#games"><span></span> ЛИСТАЙТЕ ДАЛЬШЕ</a>
@@ -38,6 +39,20 @@ const projects = [
 
     <section class="section studio-section" id="studio" aria-labelledby="studio-title"><div class="studio-mark" aria-hidden="true">S<span>✦</span></div><div><p class="eyebrow">О СТУДИИ</p><h2 id="studio-title">Небольшая команда.<br /><em>Большие вселенные.</em></h2><p>Solarion Company — независимая игровая студия. Мы строим новую основу разработки: меньше обещаний, больше работающих прототипов и законченных игровых впечатлений.</p><a href="mailto:kevinneprin@gmail.com" class="text-link">Связаться с нами <span aria-hidden="true">↗</span></a></div><div class="studio-stat"><strong>01</strong><span>идея превращается<br />в играбельный мир</span></div></section>
 
+    <section class="section devlog-section" id="devlog" aria-labelledby="devlog-title"><div class="section-heading"><div><p class="eyebrow">ИЗНУТРИ РАЗРАБОТКИ</p><h2 id="devlog-title">Дневник студии<span>.</span></h2></div><p class="section-intro">Делимся решениями, открытиями и честным прогрессом проектов.</p></div>
+      <div class="devlog-list">
+        <article class="devlog-entry">
+          <div class="devlog-entry-meta"><span class="devlog-tag">NEW HORIZON</span><span class="devlog-issue">Дневник разработки · #01</span><time datetime="2026-12-08">08.12.2026</time></div>
+          <h3>Как оживает мир после Великой тишины</h3>
+          <p>В New Horizon нет сценария, который ведёт тебя за руку. Есть мир после Великой тишины: природа, которая залечила раны и стала только страннее, и семь аномалий, где реальность даёт трещину. Первое, что мы поняли на прототипах: игроку не нужен квест, чтобы пойти за горизонт, ему нужен мир, которому хочется удивляться.</p>
+          <p>Поэтому всё рождается из одного сида: 10 000 × 10 000 блоков, от −600 до +600 по высоте, 30 наземных биомов, реки, моря, пещеры и руды под ними. Каждый раз, когда мы запускаем новую сборку с новым сидом, кто-то из команды всё равно говорит: «Так, а что это за место?» Для нас это лучший показатель, что генерация работает.</p>
+          <blockquote class="devlog-quote">«Мир не враждебен к игроку — он просто огромен и живёт своей жизнью».</blockquote>
+          <p>Выживание мы строим на природе, а не на наказании: голод, жажда, перегрев и переохлаждение, хищники, смена дня и ночи, сезоны и погода. Вокруг тебя живёт экосистема из 40 видов животных — со стадами, стаями и ночными повадками, и в этой цепочке ты одновременно охотник и добыча. Именно поэтому первая ночь в тундре запоминается лучше любого сюжетного поворота.</p>
+          <p>Технически мы стремимся к одному: New Horizon должен запускаться на любом устройстве — от мощного ПК до скромного ноутбука. В сборке уже работают генерация, выживание, крафт, строительство, животные и сохранения. Дальше — баланс, звук и полировка. Следующий дневник будет про первую зиму.</p>
+          <ul class="devlog-facts"><li><strong>30</strong> биомов</li><li><strong>126</strong> типов блоков</li><li><strong>40</strong> видов животных</li><li><strong>36</strong> рецептов крафта</li></ul>
+        </article>
+      </div>
+    </section>
   </main>
 </SiteLayout>
 
